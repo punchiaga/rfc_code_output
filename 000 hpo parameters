@@ -1,0 +1,16 @@
+import json
+import mlflow
+
+# Retrieve the approved Stage 1 training run.
+run_id = "ee3243e5d1ef42fe8e985945c85bc831"
+
+# Load the model configuration frozen before independent Test evaluation.
+contract = mlflow.artifacts.load_dict(
+    f"runs:/{run_id}/model_contract/pre_test_freeze.json"
+)
+
+# Display the approved hyperparameters and effective boosting rounds.
+print(json.dumps(contract["selected_parameters"], indent=4))
+
+print("Selected estimators:", contract["selected_n_estimators"])
+print("Negative sampling rate:", contract["negative_sampling_rate"])
