@@ -1,0 +1,123 @@
+{
+  "model_name": "hi_right_fit_cover",
+  "model_description": "Estimates the probability that a policyholder will review their health insurance cover in the next 90 days.",
+  "ni_modeType": "Insights Table",
+  "version": "1.0",
+  "code_entry_points": {
+    "prep": [],
+    "train": [
+      "prep/create_training_data_rfc.py",
+      "prep/create_unique_policy_data_rfc.py",
+      "train/train_model_rfc.py",
+      "train/calibrate_model_rfc.py"
+    ],
+    "evaluate": [
+      "train/evaluate_fairness_rfc.py"
+    ],
+    "test": [],
+    "score": [
+      "score/create_scoring_data_rfc.py",
+      "score/score_model_rfc.py"
+    ]
+  },
+  "extra_args": {
+    "train": {
+      "training_table_name": "",
+      "validation_table_name": "",
+      "test_table_name": "",
+      "manifest_table_name": "",
+      "negative_sample_pct": 40,
+      "hyperparameter_mode": "fixed",
+      "hyperparameter_source_run_id": "ee3243e5d1ef42fe8e985945c85bc831",
+      "fixed_parameters": {
+        "n_estimators": 987,
+        "max_depth": 7,
+        "learning_rate": 0.06756627421089204,
+        "min_child_weight": 5.9276335449311786,
+        "subsample": 0.8990711181056488,
+        "colsample_bytree": 0.8201167132268611,
+        "gamma": 0.15208170549241162,
+        "reg_alpha": 0.6938409721114891,
+        "reg_lambda": 2.3508395817233243
+      }
+    },
+    "score": {
+      "scoring_table_name": "",
+      "model_alias": "",
+      "calibrated_version": "1",
+      "uncalibrated_version": "1",
+      "threshold_calibrated": 0.065993,
+      "threshold_uncalibrated": 0.262978,
+      "sample_rows": 10000,
+      "publish_scores": false
+    }
+  },
+  "model_outputs": {
+    "access_labels": [
+      "HI"
+    ],
+    "context_default": "Member",
+    "entity_type": [
+      "policy"
+    ],
+    "type_default": "",
+    "sub_type_default": "",
+    "sensitivity_default": "Non-sensitive",
+    "risk_level_default": "Very Low",
+    "usage_permission_default": "",
+    "masking_type_default": "Unmasked",
+    "attributes": [
+      {
+        "attribute_name": "p0",
+        "data_type": "double",
+        "context": "Member",
+        "type": "Commercial",
+        "sub_type": "",
+        "sensitivity": "Non-sensitive",
+        "risk_level": "Low",
+        "usage_permission": "",
+        "masking_type": "Unmasked"
+      },
+      {
+        "attribute_name": "p1",
+        "data_type": "double",
+        "context": "Member",
+        "type": "Commercial",
+        "sub_type": "",
+        "sensitivity": "Non-sensitive",
+        "risk_level": "Low",
+        "usage_permission": "",
+        "masking_type": "Unmasked"
+      },
+      {
+        "attribute_name": "prediction",
+        "data_type": "int",
+        "context": "Member",
+        "type": "Commercial",
+        "sub_type": "",
+        "sensitivity": "Non-sensitive",
+        "risk_level": "Low",
+        "usage_permission": "",
+        "masking_type": "Unmasked"
+      },
+      {
+        "attribute_name": "decile_20",
+        "data_type": "int",
+        "context": "Member",
+        "type": "Commercial",
+        "sub_type": "",
+        "sensitivity": "Non-sensitive",
+        "risk_level": "Low",
+        "usage_permission": "",
+        "masking_type": "Unmasked"
+      }
+    ]
+  },
+  "schedules": {
+    "prep_cron": "",
+    "train_cron": "",
+    "evaluate_cron": "",
+    "test_cron": "",
+    "score_cron": ""
+  }
+}
