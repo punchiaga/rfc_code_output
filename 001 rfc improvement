@@ -1,0 +1,10 @@
+| Area | Switcher implementation | RFC improvement | Business benefit |
+|---|---|---|---|
+| Feature preprocessing | Explicit preprocessing followed by pipeline fitting | Reuses encoded training and validation matrices across HPO trials and final classifier fitting | Reduces repeated transformations |
+| Calibration | Repeated base-model predictions across calibration methods | Generates base probabilities once per assessment population and reuses them | Reduces computational overhead |
+| Hyperparameters | Winning parameters embedded in Python code | Approved parameters maintained in JSON with configurable retuning | Reduces manual code changes |
+| Model registration | Custom registration function implemented in training notebook | Reuses the central BupaML registration utility | Reduces duplicated framework code |
+| Classification thresholds | Hardcoded in scoring notebook | Centralised in model JSON | Simplifies business-driven threshold changes |
+| Scoring logic | Separate processing blocks for both models | Shared functions process both model variants | Reduces maintenance effort |
+| Model lifecycle | Training and calibration combined in one function | Independently executable training and calibration stages | Avoids unnecessary retraining |
+| Configuration | Multiple notebook-level settings | Centralised configuration with runtime overrides | Reduces configuration inconsistencies |
