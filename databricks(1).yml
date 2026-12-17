@@ -1,0 +1,54 @@
+bundle:
+  name: ml-hi-customer-right-fit-cover
+include:
+  - ./resources/databricks-targets.yml
+  - ./resources/ml_clusters.yml
+  - ./resources/jobs/*.yml
+variables:
+  cluster_name:
+    default: edp-prod-cluster-tech-biact-datalabs-dp-shared
+  use_case:
+    default: right_fit_cover
+  bu_area:
+    default: hi_customer_right_fit_cover
+  lakehouse_catalog:
+    default: bdp4_prod_lh
+  fs_catalog:
+    default: bdp4_prod_lh
+  fs_schema:
+    default: ml_hi_feature_store
+  ml_catalog:
+    default: bdp4_prod_ml_build
+  ml_schema:
+    default: hi_customer_right_fit_cover_data
+  # Enable the scoring schedule only after the production job is verified.
+  schedule_pause_status:
+    default: PAUSED
+  # Framework and feature store paths can be overridden per workspace.
+  framework-path:
+    default: /Workspace/deploy/system/bupa_ml_framework/prod
+  hi_feature_store_base_path:
+    default: /Workspace/deploy/system/bupa_hi_feature_store/prod/files/src
+  user_prefix:
+    default: ${workspace.current_user.short_name}
+  # Keep the confirmed MLOps group until RFC team access is verified.
+  job_permissions:
+    type: complex
+    default:
+      - level: CAN_MANAGE
+        group_name: RES-CLD-BDP4-PRD-MLOPS-ADMIN
+  tags:
+    type: complex
+    default:
+      Application: Sherlock - BDP4
+      MLOps: ML Model Inference
+      Stream: Big Data Platform
+      BU: HI
+      business_keywords: HI|Right Fit Cover|Cover Review|Cover Change
+      team: CSP
+      subteam: N/A
+      use_case: right_fit_cover
+sync:
+  exclude:
+    - "tests/*"
+    - "azure-*.yml"
