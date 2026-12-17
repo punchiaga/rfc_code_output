@@ -14,3 +14,18 @@ print(json.dumps(contract["selected_parameters"], indent=4))
 
 print("Selected estimators:", contract["selected_n_estimators"])
 print("Negative sampling rate:", contract["negative_sampling_rate"])
+
+
+{
+    "n_estimators": 987,
+    "max_depth": 7,
+    "learning_rate": 0.06756627421089204,
+    "min_child_weight": 5.9276335449311786,
+    "subsample": 0.8990711181056488,
+    "colsample_bytree": 0.8201167132268611,
+    "gamma": 0.15208170549241162,
+    "reg_alpha": 0.6938409721114891,
+    "reg_lambda": 2.3508395817233243
+}
+Selected estimators: 987
+Negative sampling rate: 0.4
